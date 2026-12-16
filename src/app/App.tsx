@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from "react";
 import { motion } from "motion/react";
 import { RouterProvider, createBrowserRouter, Link } from "react-router";
 import imgGaganChandra from "@/imports/LandingPageDesktop/422e911c6e57837b16c7c5dc73cc3a89fd2f9f18.png";
@@ -291,7 +291,7 @@ function HireThumb() {
 
 // ─── Navbar ───────────────────────────────────────────────────────────────────
 
-function Navbar() {
+function Navbar({ onResumeClick }: { onResumeClick: () => void }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -308,6 +308,7 @@ function Navbar() {
             <a
               key={label}
               href={label === "About me" ? "#about" : label === "Connect" ? "#contact" : "#"}
+              onClick={label === "Resume" ? (event) => { event.preventDefault(); onResumeClick(); } : undefined}
               className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-2 relative
                 after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-0 after:bg-[#d4f34a]
                 after:transition-all after:duration-200
@@ -331,7 +332,13 @@ function Navbar() {
             <a
               key={label}
               href={href}
-              onClick={() => setOpen(false)}
+              onClick={(event) => {
+                setOpen(false);
+                if (label === "Resume") {
+                  event.preventDefault();
+                  onResumeClick();
+                }
+              }}
               className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-1"
             >
               {label}
@@ -909,7 +916,7 @@ function ApproachCard({ title, description, style }: { title: string; descriptio
   );
 }
 
-function AboutMe() {
+function AboutMe({ onResumeClick }: { onResumeClick: () => void }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const [activeExp, setActiveExp] = useState(0);
 
@@ -935,6 +942,7 @@ function AboutMe() {
                 {/* Resume button — below subtitle on mobile, hidden here on md+ */}
                 <a
                   href="#"
+                  onClick={(event) => { event.preventDefault(); onResumeClick(); }}
                   className="md:hidden mt-2 self-start font-['Manrope',sans-serif] font-semibold text-[#1a3020] text-[13px] px-3 py-1.5 rounded-full border border-[#1a3020] hover:bg-[#1a3020] hover:text-white transition-all duration-200"
                 >
                   Resume ↗
@@ -943,6 +951,7 @@ function AboutMe() {
               {/* Resume button — top-right on tablet/desktop */}
               <a
                 href="#"
+                onClick={(event) => { event.preventDefault(); onResumeClick(); }}
                 className="hidden md:inline-flex items-center gap-1 font-['Manrope',sans-serif] font-semibold text-[#1a3020] text-[13px] px-4 py-2 rounded-full border border-[#1a3020] hover:bg-[#1a3020] hover:text-white transition-all duration-200 shrink-0"
               >
                 Resume ↗
@@ -1199,17 +1208,100 @@ function Footer() {
   );
 }
 
+function ResumePreview({ onClose }: { onClose: () => void }) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const html = document.documentElement;
+    const previousBodyStyles = {
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+      overflow: body.style.overflow,
+    };
+    const previousHtmlOverflow = html.style.overflow;
+
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    html.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      body.style.position = previousBodyStyles.position;
+      body.style.top = previousBodyStyles.top;
+      body.style.width = previousBodyStyles.width;
+      body.style.overflow = previousBodyStyles.overflow;
+      html.style.overflow = previousHtmlOverflow;
+      window.scrollTo(0, scrollY);
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex flex-col bg-[#07100a]/85 p-3 backdrop-blur-sm md:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Resume preview"
+    >
+      <div className="mx-auto flex w-full max-w-[1200px] items-center justify-end gap-3 pb-3">
+        <a
+          href="/resume.pdf"
+          download="Gagan_Resume_2027.pdf"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#d4f34a] px-4 py-2 font-['Manrope',sans-serif] text-sm font-bold text-[#1a3020] transition-colors hover:bg-[#c8e93c]"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Download
+        </a>
+        <button
+          ref={closeButtonRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close resume preview"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition-colors hover:bg-white/20"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div className="mx-auto min-h-0 w-full max-w-[1200px] flex-1 overflow-hidden rounded-xl bg-white shadow-2xl">
+        <iframe
+          src="/resume.pdf#view=FitH"
+          title="Gagan Chandra resume"
+          className="h-full w-full border-0"
+        />
+      </div>
+    </div>
+  );
+}
+
 // ─── App ──────────────────────────────────────────────────────────────────────
 
 function HomePage() {
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const closeResume = useCallback(() => setResumeOpen(false), []);
+
   return (
     <div className="bg-white flex flex-col min-h-screen">
-      <Navbar />
+      <Navbar onResumeClick={() => setResumeOpen(true)} />
       <HeroSection />
       <FeaturedWork />
-      <AboutMe />
+      <AboutMe onResumeClick={() => setResumeOpen(true)} />
       <ContactBar />
       <Footer />
+      {resumeOpen && <ResumePreview onClose={closeResume} />}
     </div>
   );
 }
