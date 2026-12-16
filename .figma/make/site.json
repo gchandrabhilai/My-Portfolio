@@ -1,0 +1,10 @@
+{
+  "description": "Showcase UX design projects with a responsive portfolio landing page optimized for desktop, tablet, and mobile to attract potential clients and employers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
