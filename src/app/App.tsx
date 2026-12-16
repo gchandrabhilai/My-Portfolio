@@ -451,7 +451,7 @@ function LargeCard({ project, thumb }: { project: Project; thumb: React.ReactNod
       {/* Mobile: stacked, fixed height */}
       <div className="md:hidden flex flex-col gap-10 items-start p-3 h-[454px]">
         {/* image frame: flex-1 fills remaining height */}
-        <div className="bg-white rounded-2xl overflow-hidden border border-[#e8eae4] w-full flex-1 min-h-0 relative">
+        <div className="project-image-frame bg-white rounded-2xl overflow-hidden border border-[#e8eae4] w-full flex-1 min-h-0 relative">
           {thumb}
         </div>
         <ProjectMeta project={project} />
@@ -459,7 +459,7 @@ function LargeCard({ project, thumb }: { project: Project; thumb: React.ReactNod
 
       {/* Tablet (768–1199px): side by side, 360×270 image */}
       <div className="hidden md:flex desk:hidden flex-row items-center gap-10 p-6">
-        <div className="bg-white rounded-2xl overflow-hidden border border-[#e8eae4] w-[360px] h-[270px] shrink-0 relative">
+        <div className="project-image-frame bg-white rounded-2xl overflow-hidden border border-[#e8eae4] w-[360px] h-[270px] shrink-0 relative">
           {thumb}
         </div>
         <ProjectMeta project={project} />
@@ -467,7 +467,7 @@ function LargeCard({ project, thumb }: { project: Project; thumb: React.ReactNod
 
       {/* Desktop (≥1200px): side by side, 480×360 image */}
       <div className="hidden desk:flex flex-row items-center gap-10 p-8">
-        <div className="bg-white rounded-2xl overflow-hidden border border-[#e8eae4] w-[480px] h-[360px] shrink-0 relative">
+        <div className="project-image-frame bg-white rounded-2xl overflow-hidden border border-[#e8eae4] w-[480px] h-[360px] shrink-0 relative">
           {thumb}
         </div>
         <ProjectMeta project={project} />
@@ -481,7 +481,7 @@ function SmallCard({ project, thumb }: { project: Project; thumb: React.ReactNod
     <div className="group bg-[#f8f9f5] rounded-3xl flex-1 min-w-0 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#1a3020]/8">
       <div className="flex flex-col gap-5 items-start p-3 md:p-6 h-full">
         {/* image frame: 260px tall, full width */}
-        <div className="bg-white rounded-2xl overflow-hidden border border-[#e8eae4] w-full h-[260px] shrink-0 relative">
+        <div className="project-image-frame bg-white rounded-2xl overflow-hidden border border-[#e8eae4] w-full h-[260px] shrink-0 relative">
           {thumb}
         </div>
         <div className="flex flex-col gap-3 items-start w-full">
