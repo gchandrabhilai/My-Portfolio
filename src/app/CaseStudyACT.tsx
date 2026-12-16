@@ -184,7 +184,7 @@ function Navbar() {
               key={label}
               to={label === "About me" ? "/#about" : "/#contact"}
               className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-2 relative
-                after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#d4f34a]
+                after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-0 after:bg-[#d4f34a]
                 after:transition-all after:duration-200 hover:text-[#1a3020] hover:after:w-full transition-colors"
             >
               {label}
