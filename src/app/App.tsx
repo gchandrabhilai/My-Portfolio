@@ -515,38 +515,9 @@ function SmallCard({ project, thumb }: { project: Project; thumb: React.ReactNod
   );
 }
 
-// ─── Exploratory Work Grid ────────────────────────────────────────────────────
-
-type MiniProject = { tag: string; title: string; description: string };
-
-function MiniCard({ project }: { project: MiniProject }) {
-  return (
-    <div className="bg-white rounded-2xl p-6 flex flex-col gap-4 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#1a3020]/8">
-      <div className="flex flex-col gap-2">
-        <div className="bg-white px-3 py-1 rounded-full border border-[#e8eae4] self-start flex items-center">
-          <span className="font-['Manrope',sans-serif] font-medium text-[#556b5d] text-[11px] leading-normal whitespace-nowrap">
-            {project.tag}
-          </span>
-        </div>
-        <p
-          className="font-['Bricolage_Grotesque',sans-serif] font-bold text-[#1a3020] text-[20px] leading-[1.2]"
-          style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }}
-        >
-          {project.title}
-        </p>
-      </div>
-      <p className="font-['Manrope',sans-serif] font-normal text-[#556b5d] text-[14px] leading-[1.6]">
-        {project.description}
-      </p>
-    </div>
-  );
-}
-
 // ─── Featured Works ───────────────────────────────────────────────────────────
 
 function FeaturedWork() {
-  const [exploreOpen, setExploreOpen] = useState(false);
-
   const proj1: Project = {
     category: "Enterprise UX Case Study",
     title: "Application Configuration Tool",
@@ -596,43 +567,6 @@ function FeaturedWork() {
           </div>
 
           <LargeCard project={proj4} thumb={<HireThumb />} />
-
-          <div className="flex flex-col gap-0">
-            <button
-              onClick={() => setExploreOpen((o) => !o)}
-              className="group bg-[#d4f34a] flex items-center justify-between px-4 py-3 w-full hover:bg-[#c8e93c] transition-all duration-300"
-              style={{ borderRadius: exploreOpen ? "12px 12px 0 0" : "12px" }}
-              aria-expanded={exploreOpen}
-            >
-              <span className="font-['Manrope',sans-serif] font-semibold text-[#1a3020] text-[14px] leading-normal whitespace-nowrap">
-                Other Exploratory &amp; Freelance Work
-              </span>
-              <div className="bg-[#1a3020] flex items-center justify-center rounded-2xl w-8 h-8 shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#264d32]">
-                <div
-                  className="transition-transform duration-300"
-                  style={{ transform: exploreOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-                >
-                  <IconArrowUpRight color="white" />
-                </div>
-              </div>
-            </button>
-
-            <div
-              className="overflow-hidden transition-all duration-500 ease-in-out"
-              style={{ maxHeight: exploreOpen ? "800px" : "0px", opacity: exploreOpen ? 1 : 0 }}
-            >
-              <div className="bg-[#f8f9f5] rounded-b-xl p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                {([
-                  { tag: "Mobile App UI",  title: "DIGI KISAAN",          description: "Mobile app to help farmers get guidance and connect with other farmers." },
-                  { tag: "Branding",       title: "Branding Design",       description: "Branding work for Product company focused on Special Children." },
-                  { tag: "E Commerce",     title: "Accessories Ordering",  description: "User experience design for ordering TV accessories from TV Management App itself." },
-                  { tag: "UX/UI Design",   title: "Relaxi",                description: "Customer feedback analytical platform for business owner." },
-                ] as MiniProject[]).map((p) => (
-                  <MiniCard key={p.title} project={p} />
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
