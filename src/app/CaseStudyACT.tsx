@@ -868,7 +868,7 @@ function ContactBar() {
               { label: "WhatsApp", href: "https://wa.me/919643296340?text=%F0%9F%91%8B%20Hello%20Gagan%21", icon: "wa" },
             ].map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 font-['Manrope',sans-serif] font-normal text-[#556b5d] text-[16px] leading-normal hover:text-[#1a3020] transition-colors duration-150">
+                className="contact-social-link flex w-fit items-center gap-2 font-['Manrope',sans-serif] font-normal text-[#556b5d] text-[16px] leading-normal">
                 <SocialIcon type={s.icon} />
                 {s.label}
               </a>
@@ -890,21 +890,21 @@ function ContactBar() {
 function SocialIcon({ type }: { type: string }) {
   if (type === "li") return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="shrink-0">
-      <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" stroke="#1a3020" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="2" y="9" width="4" height="12" stroke="#1a3020" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="4" cy="4" r="2" stroke="#1a3020" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="2" y="9" width="4" height="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="4" cy="4" r="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
   if (type === "ig") return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="shrink-0">
-      <rect x="2" y="2" width="20" height="20" rx="5" stroke="#1a3020" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="12" cy="12" r="4" stroke="#1a3020" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="17.5" cy="6.5" r="1" fill="#1a3020" />
+      <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
     </svg>
   );
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="shrink-0">
-      <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="#1a3020" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

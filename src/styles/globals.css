@@ -16,3 +16,29 @@
 .group:hover .project-image-frame img {
   transform: scale(1.1);
 }
+
+.contact-social-link {
+  position: relative;
+  transition: color 300ms ease-out;
+}
+
+.contact-social-link:hover,
+.contact-social-link:focus-visible {
+  color: #1a3020;
+}
+
+.contact-social-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 4px;
+  background-color: #d4f34a;
+  transition: width 300ms ease-out;
+}
+
+.contact-social-link:hover::after,
+.contact-social-link:focus-visible::after {
+  width: 100%;
+}
