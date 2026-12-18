@@ -156,6 +156,11 @@ function OutlinedCard({ title, body }: { title: string; body: string }) {
 
 // ─── Navbar ───────────────────────────────────────────────────────────────────
 
+function handleContactClick(event: React.MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault();
+  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+}
+
 function Navbar() {
   const [open, setOpen] = useState(false);
 
@@ -164,32 +169,33 @@ function Navbar() {
       <div className="flex items-center justify-between px-6 py-4 md:px-11 md:py-6 desk:px-20">
         <Link
           to="/"
-          className="font-['Bricolage_Grotesque',sans-serif] font-bold text-[#1a3020] text-[20px] leading-normal hover:opacity-80 transition-opacity"
-          style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }}
+          className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-2 relative flex items-center gap-1.5
+            after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-0 after:bg-[#d4f34a]
+            after:transition-all after:duration-200 hover:text-[#1a3020] hover:after:w-full transition-colors"
         >
-          Gagan Chandra
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 10.5L12 3L21 10.5M5.5 8.5V20H18.5V8.5M9.5 20V13H14.5V20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Home
         </Link>
         <div className="hidden md:flex items-center gap-6">
           <Link
-            to="/"
-            className="font-['Manrope',sans-serif] font-semibold text-[#556b5d] text-[14px] flex items-center gap-1.5 hover:text-[#1a3020] transition-colors"
+            to="/#about"
+            className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-2 relative
+              after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-0 after:bg-[#d4f34a]
+              after:transition-all after:duration-200 hover:text-[#1a3020] hover:after:w-full transition-colors"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Back to Portfolio
+            About me
           </Link>
-          {(["About me", "Connect"] as const).map((label) => (
-            <Link
-              key={label}
-              to={label === "About me" ? "/#about" : "/#contact"}
-              className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-2 relative
-                after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-0 after:bg-[#d4f34a]
-                after:transition-all after:duration-200 hover:text-[#1a3020] hover:after:w-full transition-colors"
-            >
-              {label}
-            </Link>
-          ))}
+          <a
+            href="/case-study/act#contact"
+            onClick={handleContactClick}
+            className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-2 relative
+              after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-0 after:bg-[#d4f34a]
+              after:transition-all after:duration-200 hover:text-[#1a3020] hover:after:w-full transition-colors"
+          >
+            Connect
+          </a>
         </div>
         <button
           className="md:hidden p-1 -mr-1"
@@ -207,11 +213,27 @@ function Navbar() {
       </div>
       {open && (
         <div className="md:hidden bg-white border-t border-[#e8eae4] px-6 py-4 flex flex-col gap-4">
-          <Link to="/" onClick={() => setOpen(false)} className="font-['Manrope',sans-serif] font-semibold text-[#556b5d] text-[14px] flex items-center gap-1.5">
-            ← Back to Portfolio
+          <Link
+            to="/#about"
+            onClick={() => setOpen(false)}
+            className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-2 relative w-fit
+              after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-0 after:bg-[#d4f34a]
+              after:transition-all after:duration-200 hover:text-[#1a3020] hover:after:w-full transition-colors"
+          >
+            About me
           </Link>
-          <Link to="/#about" onClick={() => setOpen(false)} className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-1">About me</Link>
-          <Link to="/#contact" onClick={() => setOpen(false)} className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-1">Connect</Link>
+          <a
+            href="/case-study/act#contact"
+            onClick={(event) => {
+              handleContactClick(event);
+              setOpen(false);
+            }}
+            className="font-['Manrope',sans-serif] font-semibold text-[#212121] text-[16px] py-2 relative w-fit
+              after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-0 after:bg-[#d4f34a]
+              after:transition-all after:duration-200 hover:text-[#1a3020] hover:after:w-full transition-colors"
+          >
+            Connect
+          </a>
         </div>
       )}
     </nav>
