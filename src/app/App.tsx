@@ -563,7 +563,9 @@ function FeaturedWork() {
 
           <div className="flex flex-col md:flex-row gap-6">
             <SmallCard project={proj2} thumb={<OneCareThumb />} />
-            <SmallCard project={proj3} thumb={<ReportingThumb />} />
+            <Link to="/case-study/reporting" className="block flex-1 min-w-0">
+              <SmallCard project={proj3} thumb={<ReportingThumb />} />
+            </Link>
           </div>
 
           <LargeCard project={proj4} thumb={<HireThumb />} />
@@ -1241,6 +1243,7 @@ function HomePage() {
 }
 
 const CaseStudyACT = lazy(() => import("./CaseStudyACT"));
+const CaseStudyReporting = lazy(() => import("./CaseStudyReporting"));
 
 const router = createBrowserRouter([
   { path: "/", Component: HomePage },
@@ -1249,6 +1252,14 @@ const router = createBrowserRouter([
     Component: () => (
       <Suspense fallback={<div className="min-h-screen bg-white" />}>
         <CaseStudyACT />
+      </Suspense>
+    ),
+  },
+  {
+    path: "/case-study/reporting",
+    Component: () => (
+      <Suspense fallback={<div className="min-h-screen bg-white" />}>
+        <CaseStudyReporting />
       </Suspense>
     ),
   },
