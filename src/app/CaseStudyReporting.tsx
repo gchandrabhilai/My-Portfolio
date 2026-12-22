@@ -304,7 +304,7 @@ function FinalDesign() {
 
 function Validation() {
   return <ContentSection tint>
-    <div className="flex flex-col gap-6"><SectionTag icon={validationIcon}>Did It Work?</SectionTag><SectionTitle>Tested With Real Users, Not Just Reviewed</SectionTitle></div>
+    <div className="flex flex-col gap-6"><SectionTag icon={validationIcon}>Did It Work?</SectionTag><SectionTitle>Tested with Users</SectionTitle></div>
     <Copy>12 users tested the two moments that mattered most: setting up a new scheduled report from scratch, and modifying an existing one.</Copy>
     <div className="grid w-full grid-cols-2 gap-x-4 gap-y-8">
       {[
