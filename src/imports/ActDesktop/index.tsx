@@ -8994,7 +8994,7 @@ function Container24() {
   return (
     <div className="max-w-[800px] relative shrink-0 w-[800px]" data-name="Container">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center max-w-[inherit] relative size-full">
-        <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[19.5px] relative shrink-0 text-[#556b5d] text-[13px] text-center whitespace-nowrap">© 2025 Gagan Chandra · Made in Figma</p>
+        <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[19.5px] relative shrink-0 text-[#556b5d] text-[13px] text-center whitespace-nowrap">© 2026 Gagan Chandra. All rights reserved.</p>
       </div>
     </div>
   );

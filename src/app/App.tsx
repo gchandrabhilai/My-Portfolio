@@ -1136,7 +1136,7 @@ function Footer() {
       <div className="flex flex-col items-center px-4 pt-4 pb-12 md:px-11 desk:px-20">
         <div className="w-full md:max-w-[680px] desk:max-w-[800px]">
           <p className="font-['Manrope',sans-serif] font-normal text-[#556b5d] text-[13px] leading-normal text-center">
-            © 2025 Gagan Chandra · Made in Figma
+            © 2026 Gagan Chandra. All rights reserved.
           </p>
         </div>
       </div>

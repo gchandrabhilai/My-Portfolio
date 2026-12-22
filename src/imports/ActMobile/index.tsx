@@ -9025,7 +9025,7 @@ function Footer() {
     <div className="bg-white h-[84px] relative shrink-0 w-full" data-name="Footer">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col items-center pb-[48px] pt-[16px] px-[16px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[19.5px] relative shrink-0 text-[#556b5d] text-[13px] text-center whitespace-nowrap">© 2025 Gagan Chandra · Made in Figma</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[19.5px] relative shrink-0 text-[#556b5d] text-[13px] text-center whitespace-nowrap">© 2026 Gagan Chandra. All rights reserved.</p>
         </div>
       </div>
     </div>
