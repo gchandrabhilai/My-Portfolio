@@ -38,6 +38,7 @@ import flowFiltersIcon from "@/imports/Reporting/flow-filters.svg";
 import flowCalendarIcon from "@/imports/Reporting/flow-calendar.svg";
 import flowFrequencyIcon from "@/imports/Reporting/flow-frequency.svg";
 import flowRecipientIcon from "@/imports/Reporting/flow-recipient.svg";
+import tabletTaskFlow from "@/imports/Reporting/task-flow-tablet.svg";
 
 const prototypeUrl = "https://www.figma.com/proto/nZgbAvGHEunFpt4Xqq89WG/Current-Works?page-id=0%3A1&node-id=238-39247&viewport=3443%2C-1638%2C0.11&t=0x7nlbV8XIb1qW6C-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=238%3A39247&show-proto-sidebar=1";
 
@@ -61,19 +62,19 @@ const sourceCards = [
 ];
 
 const jobTypes = [
-  { label: "Restore", icon: restoreIcon, width: "flex-1" },
-  { label: "Replicate", icon: replicateIcon, width: "w-[147.222px]" },
-  { label: "Copy", icon: copyIcon, width: "flex-1" },
-  { label: "Deduplication", icon: deduplicationIcon, width: "w-[179.167px]" },
-  { label: "More", icon: moreIcon, width: "w-[126.345px]" },
+  { label: "Restore", icon: restoreIcon, width: "flex-1 desk:flex-1" },
+  { label: "Replicate", icon: replicateIcon, width: "w-[147.222px] desk:w-[147.222px] desk:flex-none" },
+  { label: "Copy", icon: copyIcon, width: "flex-1 desk:flex-1" },
+  { label: "Deduplication", icon: deduplicationIcon, width: "w-[179.167px] desk:w-[179.167px] desk:flex-none" },
+  { label: "More", icon: moreIcon, width: "w-[126.345px] desk:w-[126.345px] desk:flex-none" },
 ];
 
 function DataSourceDiagram() {
   return <div className="flex w-full flex-col items-center">
-    <div className="w-full rounded-[22.222px] border-[1.389px] border-[#bedbff] p-[16.667px]">
+    <div className="w-full rounded-[22.222px] border-[1.389px] border-[#bedbff] p-[16.667px] md:p-6 desk:p-[16.667px]">
       <h3 className="mb-4 font-['Manrope',sans-serif] text-[16.667px] font-bold leading-[22.222px] text-[#0072ce]">Data Sources</h3>
-      <div className="grid h-[127.778px] grid-cols-4 gap-[16.667px]">
-        {sourceCards.map(({ title, detail, icon }) => <div key={title} className="flex min-w-0 flex-col rounded-[16.667px] bg-[#0076ce] px-[22.22px] pt-[22.22px] text-white">
+      <div className="grid h-[127.778px] grid-cols-4 gap-[16.667px] md:h-auto md:grid-cols-2 md:auto-rows-[127.778px] desk:h-[127.778px] desk:grid-cols-4">
+        {sourceCards.map(({ title, detail, icon }) => <div key={title} className="flex min-w-0 flex-col rounded-[16.667px] bg-[#0076ce] px-[22.22px] pt-[22.22px] text-white md:px-6 md:pt-6 desk:px-[22.22px] desk:pt-[22.22px]">
           <img src={icon} alt="" className="mb-[10px] h-[33.333px] w-[33.333px]" />
           <b className="font-['Manrope',sans-serif] text-[13.889px] font-bold leading-[19.444px]">{title}</b>
           <span className="font-['Manrope',sans-serif] text-[12.5px] font-normal leading-[19.444px] opacity-90">{detail}</span>
@@ -82,15 +83,15 @@ function DataSourceDiagram() {
     </div>
 
     <div aria-hidden className="h-[55.556px] w-[1.389px] bg-[#bedbff]" />
-    <div className="flex h-[105.556px] w-[450.694px] items-center justify-center rounded-[16.667px] bg-[#0076ce] px-11 text-center font-['Manrope',sans-serif] text-[20.833px] font-bold leading-[25px] text-white">
+      <div className="flex h-[105.556px] w-[450.694px] max-w-full items-center justify-center rounded-[16.667px] bg-[#0076ce] px-11 text-center font-['Manrope',sans-serif] text-[20.833px] font-bold leading-[25px] text-white">
       Enterprise Data Protection Platform
     </div>
     <div aria-hidden className="h-[55.556px] w-[1.389px] bg-[#bedbff]" />
 
-    <div className="w-full rounded-[22.222px] border-[1.389px] border-[#bedbff] px-[16.667px] pb-[16.667px] pt-[16.667px]">
+    <div className="w-full rounded-[22.222px] border-[1.389px] border-[#bedbff] px-[16.667px] pb-[16.667px] pt-[16.667px] md:p-6 desk:px-[16.667px] desk:pb-[16.667px] desk:pt-[16.667px]">
       <h3 className="font-['Manrope',sans-serif] text-[16.667px] font-bold leading-[22.222px] text-[#0072ce]">Jobs</h3>
-      <div className="mt-[16.667px] flex w-full items-center gap-[11.111px]">
-        {jobTypes.map(({ label, icon, width }) => <div key={label} className={`flex h-[75px] min-w-0 ${width} items-center gap-[5.556px] rounded-[16.667px] border-[1.389px] border-[#0072ce] px-[23.611px] text-[#0072ce]`}>
+      <div className="mt-[16.667px] flex w-full items-center gap-[11.111px] md:grid md:grid-cols-3 md:gap-3 desk:flex desk:gap-[11.111px]">
+        {jobTypes.map(({ label, icon, width }) => <div key={label} className={`flex h-[75px] min-w-0 md:w-auto md:flex-none ${width} items-center gap-[5.556px] rounded-[16.667px] border-[1.389px] border-[#0072ce] px-[23.611px] text-[#0072ce] md:justify-center md:px-6 desk:px-[23.611px]`}>
           <img src={icon} alt="" className="h-[27.778px] w-[27.778px] shrink-0" />
           <span className="font-['Manrope',sans-serif] text-[16.667px] font-normal leading-[22.222px]">{label}</span>
         </div>)}
@@ -106,13 +107,13 @@ function DataSourceDiagram() {
 }
 
 function ContentSection({ children, tint = false }: { children: React.ReactNode; tint?: boolean }) {
-  return <section className={`flex w-full justify-center px-4 ${tint ? "bg-gradient-to-b from-[#f8fafc] to-white" : "bg-white"}`}><div className="flex w-full max-w-[800px] flex-col items-start gap-6 py-32">{children}</div></section>;
+  return <section className={`flex w-full justify-center px-4 md:px-11 ${tint ? "bg-gradient-to-b from-[#f8fafc] to-white" : "bg-white"}`}><div className="flex w-full max-w-[800px] flex-col items-start gap-6 py-32 md:max-w-[680px] md:py-20 desk:max-w-[800px] desk:py-32">{children}</div></section>;
 }
 
 function Intro() {
   return <ContentSection>
     <Copy className="font-normal">A large-scale data protection platform runs thousands of long-running jobs a day, backups, replications, restores. Different teams needed different reports from that data, on different schedules, but getting them there meant doing it by hand, every single time.<br /><br />My job was to design a system where setting a report up once meant it kept running, correctly, without anyone having to remember to send it again.</Copy>
-    <div className="h-[495px] w-full overflow-hidden rounded-[24px] shadow-[0_25px_50px_-12px_#1018281a]"><img src={reportingHero} alt="A laptop displaying the reporting interface" className="h-full w-full object-cover" /></div>
+    <div className="h-[495px] w-full overflow-hidden rounded-[24px] shadow-[0_25px_50px_-12px_#1018281a] md:h-[421px] desk:h-[495px]"><img src={reportingHero} alt="A laptop displaying the reporting interface" className="h-full w-full object-cover" /></div>
   </ContentSection>;
 }
 
@@ -136,8 +137,8 @@ function Users() {
   return <ContentSection tint>
     <div className="flex flex-col gap-6"><SectionTag icon={usersIcon}>The Users</SectionTag><SectionTitle>Two People, One Recurring Headache</SectionTitle></div>
     <Copy>The engineer sets reports up. The stakeholder just needs them to arrive, correctly, and on time.</Copy>
-    <div className="grid w-full grid-cols-2 gap-4">{profileCards.map(card => <article key={card.type} className="flex flex-col gap-5 rounded-2xl border-2 border-[#bedbff] p-8 font-['Manrope',sans-serif] text-[#364153]"><b className="text-sm text-[#0076ce]">{card.type}</b><h3 className="text-xl font-bold">{card.name}</h3><div><b className="text-sm">Profile</b><Copy className="mt-2">{card.profile}</Copy></div><div><b className="text-sm">Key Characteristics</b><ul className="mt-2 list-disc pl-5 text-[14px] leading-[1.6]">{card.characteristics.map(x=><li key={x}>{x}</li>)}</ul></div><div><b className="text-sm">Core Needs</b><ul className="mt-2 list-disc pl-5 text-[14px] leading-[1.6]">{card.needs.map(x=><li key={x}>{x}</li>)}</ul></div></article>)}</div>
-    <h3 className="font-['Manrope',sans-serif] font-bold text-[#364153]">User Pain Points</h3>
+    <div className="grid w-full grid-cols-2 gap-4">{profileCards.map(card => <article key={card.type} className="flex flex-col gap-5 rounded-2xl border-2 border-[#bedbff] p-8 md:p-6 desk:p-8 font-['Manrope',sans-serif] text-[#364153]"><b className="text-sm text-[#0076ce]">{card.type}</b><h3 className="text-xl font-bold">{card.name}</h3><div><b className="text-sm">Profile</b><Copy className="mt-2">{card.profile}</Copy></div><div><b className="text-sm">Key Characteristics</b><ul className="mt-2 list-disc pl-5 text-[14px] leading-[1.6]">{card.characteristics.map(x=><li key={x}>{x}</li>)}</ul></div><div><b className="text-sm">Core Needs</b><ul className="mt-2 list-disc pl-5 text-[14px] leading-[1.6]">{card.needs.map(x=><li key={x}>{x}</li>)}</ul></div></article>)}</div>
+    <h3 className="font-['Manrope',sans-serif] font-bold text-[#364153] md:font-['Roboto_Slab',serif] md:text-lg md:leading-[22.5px]">User Pain Points</h3>
     {[ ["Manual, repetitive delivery", "Every recurring report had to be regenerated and sent by hand, again and again, for every audience and cycle."], ["Rigid customization", "Modifying an existing report’s content or format meant starting over rather than adjusting what already existed."], ["Error-prone scheduling at scale", "Juggling different reports, frequencies, and recipients manually made mistakes and missed deliveries common."] ].map(([title, body])=><div key={title} className="w-full rounded-xl bg-[#eaf4ff] p-6"><b className="font-['Manrope',sans-serif] text-sm text-[#364153]">{title}</b><Copy className="mt-2">{body}</Copy></div>)}
   </ContentSection>;
 }
@@ -147,18 +148,18 @@ function Approach() {
   return <ContentSection>
     <div className="flex flex-col gap-6"><SectionTag icon={approachIcon}>The Approach</SectionTag><SectionTitle>Designing for Set-It-and-Trust-It</SectionTitle></div>
     <Copy>I owned this module end-to-end, from early stakeholder conversations through final validation, working closely with product and engineering. Talking to engineers and stakeholders surfaced a clear pattern: people needed reports tailored to different audiences, but they needed the repetition, the sending, the scheduling, the re-sending, handled automatically, not by hand.</Copy>
-    <div className="grid w-full grid-cols-3 gap-4">{points.map(([title,body])=><div key={title} className="min-h-[220px] rounded-2xl bg-[#eaf4ff] p-7"><h3 className="mb-3 font-['Manrope',sans-serif] font-bold text-[#364153]">{title}</h3><Copy>{body}</Copy></div>)}</div>
+    <div className="grid w-full grid-cols-3 gap-4">{points.map(([title,body])=><div key={title} className="min-h-[220px] rounded-2xl bg-[#eaf4ff] p-7 md:p-6 desk:p-7"><h3 className="mb-3 font-['Manrope',sans-serif] font-bold text-[#364153]">{title}</h3><Copy>{body}</Copy></div>)}</div>
     <h3 className="font-['Roboto_Slab',serif] text-lg font-bold text-[#101828]">The result</h3><Copy>A system where setting up a report once meant it kept working correctly, daily, weekly, or on whatever schedule each audience needed, without anyone having to remember to do it again.</Copy>
   </ContentSection>;
 }
 
 function FlowCallout({ number, title, body, className }: { number: string; title: string; body: string; className: string }) {
-  return <div className={`absolute flex flex-col gap-[6px] rounded-[8px] border-[1.611px] border-[#ffb900] bg-[#fef3c6] p-[12.89px] shadow-[0_3.223px_2.417px_#0000001a,0_1.611px_1.611px_#0000001a] ${className}`}>
+  return <div className={`absolute flex flex-col gap-[6px] rounded-[8px] border-[1.611px] border-[#ffb900] bg-[#fef3c6] p-[12.89px] shadow-[0_3.223px_2.417px_#0000001a,0_1.611px_1.611px_#0000001a] md:gap-3 md:p-4 desk:gap-[6px] desk:p-[12.89px] ${className}`}>
     <div className="flex items-center gap-2">
       <span className="flex h-[25.78px] w-[25.78px] shrink-0 items-center justify-center rounded-full bg-[#fe9a00] font-['Manrope',sans-serif] text-[11.279px] font-bold leading-[16.113px] text-white">{number}</span>
-      <b className="font-['Manrope',sans-serif] text-[11.279px] font-bold leading-[16.113px] text-[#101828]">{title}</b>
+      <b className="font-['Manrope',sans-serif] text-[11.279px] font-bold leading-[16.113px] text-[#101828] md:text-[14px] md:leading-5 desk:text-[11.279px] desk:leading-[16.113px]">{title}</b>
     </div>
-    <p className="font-['Manrope',sans-serif] text-[9.668px] font-normal leading-[15.71px] text-[#364153]">{body}</p>
+    <p className="font-['Manrope',sans-serif] text-[9.668px] font-normal leading-[15.71px] text-[#364153] md:text-[13px] md:leading-[1.5] desk:text-[9.668px] desk:leading-[15.71px]">{body}</p>
   </div>;
 }
 
@@ -166,12 +167,14 @@ function TaskFlowDiagram() {
   const connector = <div aria-hidden className="h-[77.341px] w-[2px] shrink-0 bg-[#d4f34a]" />;
   const flowBox = "flex shrink-0 items-center justify-center rounded-[8px] border-[3.223px] border-[#0076ce] bg-white px-4 text-center font-['Manrope',sans-serif] text-[14.502px] font-bold leading-[22.558px] text-[#101828] shadow-[0_3.223px_2.417px_#0000001a,0_1.611px_1.611px_#0000001a]";
 
-  return <div className="relative h-[1044.109px] w-full max-w-[800px]">
-    <div aria-hidden className="absolute left-[480.16px] top-[155.49px] w-[93.454px] border-t border-dashed border-[#d4f34a]" />
-    <div aria-hidden className="absolute left-[482.58px] top-[712.01px] w-[91.84px] border-t border-dashed border-[#d4f34a]" />
-    <div aria-hidden className="absolute left-[225.58px] top-[884.01px] w-[93.454px] border-t border-dashed border-[#d4f34a]" />
+  return <>
+  <img src={tabletTaskFlow} alt="Task flow diagram showing report selection, configuration, scheduling, review, and explanatory notes" className="hidden h-auto w-full md:block desk:hidden" />
+  <div className="relative h-[1044.109px] w-full max-w-[800px] md:hidden desk:block desk:h-[1044.109px]">
+    <div aria-hidden className="absolute left-[480.16px] top-[155.49px] w-[93.454px] border-t border-dashed border-[#d4f34a] md:hidden desk:block" />
+    <div aria-hidden className="absolute left-[482.58px] top-[712.01px] w-[91.84px] border-t border-dashed border-[#d4f34a] md:hidden desk:block" />
+    <div aria-hidden className="absolute left-[225.58px] top-[884.01px] w-[93.454px] border-t border-dashed border-[#d4f34a] md:hidden desk:block" />
 
-    <div className="absolute left-1/2 top-0 flex w-[230.488px] -translate-x-1/2 flex-col items-center">
+    <div className="absolute left-1/2 top-0 flex w-[230.488px] -translate-x-1/2 flex-col items-center md:relative md:left-auto md:top-auto md:mx-auto md:translate-x-0 desk:absolute desk:left-1/2 desk:top-0 desk:-translate-x-1/2">
       <div className="flex h-[54.783px] w-[159.718px] shrink-0 items-center justify-center rounded-[8px] border-[3.223px] border-[#1447e6] bg-[#0076ce] font-['Manrope',sans-serif] text-[14.502px] font-bold leading-[22.558px] text-white shadow-[0_8.056px_6.042px_#0000001a,0_3.223px_2.417px_#0000001a]">Report Browser</div>
       {connector}
       <div className={`${flowBox} h-[54.783px] w-[180.979px]`}>Select Report Type</div>
@@ -197,10 +200,11 @@ function TaskFlowDiagram() {
       <div className="flex h-[54.783px] w-[220.116px] shrink-0 items-center justify-center gap-3 rounded-[8px] border-[3.223px] border-[#008236] bg-[#00a63e] font-['Manrope',sans-serif] text-[14.502px] font-bold leading-[22.558px] text-white shadow-[0_8.056px_6.042px_#0000001a,0_3.223px_2.417px_#0000001a]"><span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-full border border-white">✓</span>Schedule Confirmed</div>
     </div>
 
-    <FlowCallout number="1" title="Guided, not overwhelming" body="Report type came first, so filters and settings only appeared once they were relevant." className="left-[574.42px] top-[89.43px] h-[110.783px] w-[225.579px]" />
-    <FlowCallout number="2" title="Scheduling built with confidence in mind" body="Calendar-based frequency and recipient selection made recurring delivery feel familiar, not risky." className="left-[574.42px] top-[653.81px] h-[118.003px] w-[225.579px]" />
-    <FlowCallout number="3" title="Nothing shipped without a check" body="A final summary let users confirm exactly what would run, and when, before committing." className="left-0 top-[825.81px] h-[118.003px] w-[225.579px]" />
-  </div>;
+    <FlowCallout number="1" title="Guided, not overwhelming" body="Report type came first, so filters and settings only appeared once they were relevant." className="left-[574.42px] top-[89.43px] h-[110.783px] w-[225.579px] md:static md:mt-4 md:h-auto md:w-full desk:absolute desk:left-[574.42px] desk:top-[89.43px] desk:mt-0 desk:h-[110.783px] desk:w-[225.579px]" />
+    <FlowCallout number="2" title="Scheduling built with confidence in mind" body="Calendar-based frequency and recipient selection made recurring delivery feel familiar, not risky." className="left-[574.42px] top-[653.81px] h-[118.003px] w-[225.579px] md:static md:mt-4 md:h-auto md:w-full desk:absolute desk:left-[574.42px] desk:top-[653.81px] desk:mt-0 desk:h-[118.003px] desk:w-[225.579px]" />
+    <FlowCallout number="3" title="Nothing shipped without a check" body="A final summary let users confirm exactly what would run, and when, before committing." className="left-0 top-[825.81px] h-[118.003px] w-[225.579px] md:static md:mt-4 md:h-auto md:w-full desk:absolute desk:left-0 desk:top-[825.81px] desk:mt-0 desk:h-[118.003px] desk:w-[225.579px]" />
+  </div>
+  </>;
 }
 
 function Solution() {
@@ -224,9 +228,9 @@ function Solution() {
 }
 
 function Exploration() {
-  const cardBase = "flex w-full flex-col items-start gap-6 rounded-2xl p-8 desk:flex-row";
-  const textBase = "w-full shrink-0 desk:w-[152px]";
-  const imageBase = "aspect-[4/3] w-full shrink-0 bg-white object-cover desk:h-[420px] desk:w-[560px]";
+  const cardBase = "flex w-full flex-col items-start gap-6 rounded-2xl p-8 md:flex-row md:p-6 desk:flex-row desk:p-8";
+  const textBase = "w-full shrink-0 md:w-[152px] md:flex-none desk:w-[152px]";
+  const imageBase = "aspect-[4/3] w-full shrink-0 bg-white object-cover md:aspect-auto md:h-[420px] md:w-0 md:flex-1 desk:h-[420px] desk:w-[560px] desk:flex-none";
   return <ContentSection tint>
     <div className="flex flex-col gap-6"><SectionTag icon={explorationIcon}>Early Explorations</SectionTag><SectionTitle>Testing the Flow Before Testing the Visuals</SectionTitle></div>
     <Copy>With a mature design system already in place, exploration focused on the shape of the flow itself, sequencing, hierarchy, and where complexity should show up, rather than low-fidelity screens.</Copy>
@@ -284,8 +288,8 @@ function FinalDesign() {
       </Fragment>)}
     </div>
     <div className="flex min-h-[362.5px] w-full items-center justify-center">
-      <div className="w-full rounded-[16px] border-2 border-[#bedbff] py-8">
-        <div className="flex w-full flex-col gap-4 px-6">
+      <div className="w-full rounded-[16px] border-2 border-[#bedbff] py-8 md:p-6 desk:py-8">
+        <div className="flex w-full flex-col gap-4 px-6 md:px-0 desk:px-6">
           <h3 className="font-['Roboto_Slab',serif] text-[18px] font-bold leading-[22.5px] text-[#101828]">Interactive Prototype</h3>
           <a href={prototypeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#0076ce] px-8 py-[15px] font-['Manrope',sans-serif] text-[18px] font-bold leading-7 text-white shadow-[0px_10px_7.5px_#0000001a,0px_4px_3px_#0000001a] transition-colors hover:bg-[#005a9c]">
             <img src={prototypeIcon} alt="" width="20" height="20" className="shrink-0" />
@@ -306,7 +310,7 @@ function Validation() {
       {[
         ["Task 1", 'Create and schedule a "Backup Job Summary" report', "97.1%", "11/12 users succeeded in creating and scheduling a new report."],
         ["Task 2", "Modify the schedule of an existing report", "83.3%", "10/12 users succeeded in modifying an existing report schedule."],
-      ].map(([task, title, rate, body]) => <article key={task} className="rounded-2xl bg-[#bedbff4d] p-8">
+      ].map(([task, title, rate, body]) => <article key={task} className="rounded-2xl bg-[#bedbff4d] p-8 md:p-6 desk:p-8">
         <b className="font-['Manrope',sans-serif] text-sm text-[#0076ce]">{task}</b>
         <h3 className="mt-2 font-['Manrope',sans-serif] text-xl font-bold text-[#364153]">{title}</h3>
         <div className="mt-8 text-center font-['Manrope',sans-serif] text-[40px] font-extrabold text-[#0076ce]">{rate}</div>
@@ -314,18 +318,18 @@ function Validation() {
         <Copy className="mt-2">{body}</Copy>
       </article>)}
     </div>
-    <div className="w-full rounded-2xl border-2 border-[#bedbff] bg-white p-8">
+    <div className="w-full rounded-2xl border-2 border-[#bedbff] bg-white p-8 md:p-6 desk:p-8">
       <h3 className="font-['Manrope',sans-serif] font-bold leading-6">Test Conclusion</h3>
       <Copy className="mt-2">A few users hesitated on format selection, and some struggled navigating back to scheduling from saved reports. Both were addressed with clearer visual hierarchy on format controls and more direct navigation between saved reports and their schedules.</Copy>
     </div>
     <div className="flex w-full flex-col gap-6">
       <h3 className="font-['Roboto_Slab',serif] text-[18px] font-bold leading-[22.5px] text-[#101828]">Impact</h3>
       <div className="flex w-full flex-col gap-6">
-        <div className="w-full rounded-2xl bg-[#e9f3fe] p-8">
+        <div className="w-full rounded-2xl bg-[#e9f3fe] p-8 md:p-6 desk:p-8">
           <b className="font-['Manrope',sans-serif]">The result</b>
           <Copy className="mt-3">Engineers could generate, schedule, and share reports with minimal setup, manual reporting effort dropped significantly, and the system was built to extend cleanly as reporting needs grew.</Copy>
         </div>
-        <div className="w-full rounded-2xl bg-[#d4f34a] p-8">
+        <div className="w-full rounded-2xl bg-[#d4f34a] p-8 md:p-6 desk:p-8">
           <b className="font-['Manrope',sans-serif]">Final Takeaway</b>
           <Copy className="mt-3">Designing for a system where reports run unattended taught me how much clarity and predictability matter when people aren't watching every step. The goal was never more features; it was a system people could set up once and trust.</Copy>
         </div>
@@ -336,5 +340,19 @@ function Validation() {
 
 export default function CaseStudyReporting() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
-  return <div className="flex min-h-screen flex-col bg-white"><Navbar /><section className="flex min-h-[629px] w-full items-center justify-center bg-gradient-to-b from-[#0076ce] to-[#005a9c] px-[10px] pb-20 pt-36"><div className="flex w-full max-w-[800px] flex-col items-start gap-7"><div className="w-full"><div className="flex h-5 items-center gap-2 opacity-90"><img src={caseStudyIcon} alt="" className="h-4 w-4 shrink-0" /><span className="font-['Manrope',sans-serif] text-sm font-semibold uppercase leading-5 tracking-[0.7px] text-white">UX/UI Case Study</span></div><h1 className="mt-4 font-['Roboto_Slab',serif] text-[72px] font-bold leading-[90px] text-white">Automated Reporting &amp; Scheduling</h1></div><p className="font-['Manrope',sans-serif] text-[20px] font-normal leading-[39px] text-white opacity-95">Turning manual, repetitive reporting into something people could set up once, and trust.</p><div className="w-full border-t border-white pt-4 text-center font-['Roboto_Slab',serif] text-2xl font-bold leading-[39px] text-white opacity-95">Senior UX Specialist&nbsp; · &nbsp;3 Months&nbsp; · &nbsp;End-to-End Ownership</div></div></section><Intro /><Problem /><Users /><Approach /><Solution /><Exploration /><FinalDesign /><Validation /><ContactBar /><Footer /></div>;
+  return <div className="flex min-h-screen flex-col bg-white">
+    <Navbar />
+    <section className="flex min-h-[629px] w-full items-center justify-center bg-gradient-to-b from-[#0076ce] to-[#005a9c] px-[10px] pb-20 pt-36 md:min-h-0 md:px-11 md:pb-16 md:pt-[120px] desk:min-h-[629px] desk:px-[10px] desk:pb-20 desk:pt-36">
+      <div className="flex w-full max-w-[800px] flex-col items-start gap-7 md:max-w-[680px] desk:max-w-[800px]">
+        <div className="w-full">
+          <div className="flex h-5 items-center gap-2 opacity-90"><img src={caseStudyIcon} alt="" className="h-4 w-4 shrink-0" /><span className="font-['Manrope',sans-serif] text-sm font-semibold uppercase leading-5 tracking-[0.7px] text-white">UX/UI Case Study</span></div>
+          <h1 className="mt-4 font-['Roboto_Slab',serif] text-[72px] font-bold leading-[90px] text-white md:text-[52px] md:leading-[1.1] desk:text-[72px] desk:leading-[90px]">Automated Reporting &amp; Scheduling</h1>
+        </div>
+        <p className="font-['Manrope',sans-serif] text-[20px] font-normal leading-[39px] text-white opacity-95 md:text-[18px] md:leading-[1.6] desk:text-[20px] desk:leading-[39px]">Turning manual, repetitive reporting into something people could set up once, and trust.</p>
+        <div className="w-full border-t border-white pt-4 text-center font-['Roboto_Slab',serif] text-2xl font-bold leading-[39px] text-white opacity-95 md:text-xl md:leading-[1.4] desk:text-2xl desk:leading-[39px]">Senior UX Specialist&nbsp; · &nbsp;3 Months&nbsp; · &nbsp;End-to-End Ownership</div>
+      </div>
+    </section>
+    <Intro /><Problem /><Users /><Approach /><Solution /><Exploration /><FinalDesign /><Validation />
+    <div className="w-full md:mx-auto md:max-w-[768px] desk:mx-0 desk:max-w-none"><ContactBar /><Footer /></div>
+  </div>;
 }
