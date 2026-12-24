@@ -568,7 +568,9 @@ function FeaturedWork() {
             </Link>
           </div>
 
-          <LargeCard project={proj4} thumb={<HireThumb />} />
+          <Link to="/case-study/hire" className="block w-full">
+            <LargeCard project={proj4} thumb={<HireThumb />} />
+          </Link>
         </div>
       </div>
     </section>
@@ -1244,6 +1246,7 @@ function HomePage() {
 
 const CaseStudyACT = lazy(() => import("./CaseStudyACT"));
 const CaseStudyReporting = lazy(() => import("./CaseStudyReporting"));
+const CaseStudyHire = lazy(() => import("./CaseStudyHire"));
 
 const router = createBrowserRouter([
   { path: "/", Component: HomePage },
@@ -1260,6 +1263,14 @@ const router = createBrowserRouter([
     Component: () => (
       <Suspense fallback={<div className="min-h-screen bg-white" />}>
         <CaseStudyReporting />
+      </Suspense>
+    ),
+  },
+  {
+    path: "/case-study/hire",
+    Component: () => (
+      <Suspense fallback={<div className="min-h-screen bg-white" />}>
+        <CaseStudyHire />
       </Suspense>
     ),
   },
