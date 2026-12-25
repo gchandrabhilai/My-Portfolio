@@ -1,5 +1,9 @@
 {
-  "description": "Showcase UX design projects with a responsive portfolio landing page optimized for desktop, tablet, and mobile to attract potential clients and employers.",
+  "title": "Gagan Chandra | UX/UI Designer",
+  "description": "Gagan Chandra is a UX/UI designer creating thoughtful digital experiences. Explore selected product and UX design work.",
+  "openGraph": {
+    "image": "https://gaganchandra.vercel.app/social-preview.png"
+  },
   "robots": {
     "index": false
   },
